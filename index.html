@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Taxi Payment</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+.card {
+  font-size: 24px;
+  margin: 20px 0;
+}
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🚕 To'lov uchun</h2>
+
+<div class="card" id="card">8600 1234 5678 9012</div>
+
+<button onclick="copyCard()">📋 Nusxalash</button>
+
+<br>
+
+<a href="tel:+998901234567">
+  <button>📞 Qo'ng'iroq qilish</button>
+</a>
+
+<br>
+
+<a href="https://wa.me/998901234567">
+  <button>💬 WhatsApp</button>
+</a>
+
+<script>
+function copyCard() {
+  const text = document.getElementById("card").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Karta nusxalandi!");
+}
+</script>
+
+</body>
+</html>
