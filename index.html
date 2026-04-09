@@ -1,71 +1,185 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taxi Payment</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY  KONTAKT</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px 20px;
-      background: #f7f7f7;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #111111 0%, #1a1a1a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    .box {
+
+    .card-box {
+      width: 100%;
       max-width: 420px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      background: #1f1f1f;
+      border: 1px solid #2f2f2f;
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
     }
-    .card {
+
+    .taxi-badge {
+      display: inline-block;
+      background: #ffd700;
+      color: #111111;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
       font-size: 28px;
-      font-weight: bold;
-      margin: 20px 0;
-      letter-spacing: 2px;
+      margin-bottom: 8px;
+      color: #ffd700;
     }
-    button {
-      padding: 12px 20px;
-      font-size: 16px;
-      margin: 8px 0;
+
+    .subtitle {
+      font-size: 15px;
+      color: #cfcfcf;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .driver-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 14px;
+      color: #bbbbbb;
+      margin-bottom: 8px;
+    }
+
+    .card-number {
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 18px;
+      padding: 18px 14px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      margin-bottom: 12px;
+      transition: 0.2s ease;
     }
-    .info {
-      margin-top: 15px;
-      color: #555;
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ffd700;
+      color: #111111;
+    }
+
+    .btn-secondary {
+      background: #2b2b2b;
+      color: #ffffff;
+      border: 1px solid #3b3b3b;
+    }
+
+    .btn-call {
+      background: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      display: block;
+    }
+
+    .phone-box {
+      margin-top: 8px;
       font-size: 15px;
+      color: #d2d2d2;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #8f8f8f;
+      line-height: 1.5;
+    }
+
+    .success {
+      margin-top: 10px;
+      color: #ffd700;
+      font-size: 14px;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
+  <div class="card-box">
+    <div class="taxi-badge">MY KONTAKT</div>
 
-  <div class="box">
-    <h2>🚕 To‘lov uchun</h2>
-    <p>Karta raqami:</p>
+    <h1>🚕 To‘lov sahifasi</h1>
+    <div class="subtitle">
+      Quyidagi karta raqamiga to‘lov qilishingiz mumkin
+    </div>
 
-    <div class="card" id="card">8600 1234 5678 9012</div>
+    <div class="driver-name">Ahmadjon Ismoilov</div>
 
-    <button onclick="copyCard()">📋 Kartani nusxalash</button>
-    <button onclick="saveContact()">➕ Kontaktga saqlash</button>
+    <div class="card-label">Karta raqami</div>
+    <div class="card-number" id="cardNumber">9860 1606 2638 9797</div>
 
-    <a href="tel:+998901234567">
-      <button>📞 Qo‘ng‘iroq qilish</button>
+    <button class="btn btn-primary" onclick="copyCard()">
+      📋 Kartani nusxalash
+    </button>
+
+    <button class="btn btn-secondary" onclick="saveContact()">
+      ➕ Kontaktga saqlash
+    </button>
+
+    <a class="btn btn-call" href="tel:+998975575578">
+      📞 Qo‘ng‘iroq qilish
     </a>
 
-    <div class="info">
-      Ahmadjon Chimyon taxi
+    <div class="phone-box">Telefon: +998 97 557 55 78</div>
+    <div class="success" id="successText"></div>
+
+    <div class="footer-note">
+      To‘lov qilgandan keyin kerak bo‘lsa men bilan bog‘lanishingiz mumkin
     </div>
   </div>
 
   <script>
     function copyCard() {
-      const text = document.getElementById("card").innerText;
-      navigator.clipboard.writeText(text);
-      alert("Karta raqami nusxalandi");
+      const cardText = document.getElementById("cardNumber").innerText;
+      navigator.clipboard.writeText(cardText).then(() => {
+        document.getElementById("successText").innerText = "Karta raqami nusxalandi";
+      }).catch(() => {
+        document.getElementById("successText").innerText = "Nusxalashda xatolik bo‘ldi";
+      });
     }
 
     function saveContact() {
@@ -75,19 +189,20 @@ FN:Ahmadjon Chimyon taxi
 TEL;TYPE=CELL:+998901234567
 END:VCARD`;
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
       const url = URL.createObjectURL(blob);
 
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = 'Ahmadjon-Chimyon-taxi.vcf';
+      a.download = "Ahmadjon-Taklifnoma.vcf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
 
       URL.revokeObjectURL(url);
+
+      document.getElementById("successText").innerText = "Kontakt fayli yuklab olindi";
     }
   </script>
-
 </body>
 </html>
