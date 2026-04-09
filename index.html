@@ -1,52 +1,93 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
-<meta charset="UTF-8">
-<title>Taxi Payment</title>
-<style>
-body {
-  font-family: Arial;
-  text-align: center;
-  padding: 40px;
-}
-.card {
-  font-size: 24px;
-  margin: 20px 0;
-}
-button {
-  padding: 10px 20px;
-  font-size: 16px;
-  margin: 10px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxi Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+      background: #f7f7f7;
+    }
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+    .card {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 20px 0;
+      letter-spacing: 2px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 8px 0;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .info {
+      margin-top: 15px;
+      color: #555;
+      font-size: 15px;
+    }
+  </style>
 </head>
 <body>
 
-<h2>🚕 To'lov uchun</h2>
+  <div class="box">
+    <h2>🚕 To‘lov uchun</h2>
+    <p>Karta raqami:</p>
 
-<div class="card" id="card">8600 1234 5678 9012</div>
+    <div class="card" id="card">8600 1234 5678 9012</div>
 
-<button onclick="copyCard()">📋 Nusxalash</button>
+    <button onclick="copyCard()">📋 Kartani nusxalash</button>
+    <button onclick="saveContact()">➕ Kontaktga saqlash</button>
 
-<br>
+    <a href="tel:+998901234567">
+      <button>📞 Qo‘ng‘iroq qilish</button>
+    </a>
 
-<a href="tel:+998901234567">
-  <button>📞 Qo'ng'iroq qilish</button>
-</a>
+    <div class="info">
+      Ahmadjon Chimyon taxi
+    </div>
+  </div>
 
-<br>
+  <script>
+    function copyCard() {
+      const text = document.getElementById("card").innerText;
+      navigator.clipboard.writeText(text);
+      alert("Karta raqami nusxalandi");
+    }
 
-<a href="https://wa.me/998901234567">
-  <button>💬 WhatsApp</button>
-</a>
+    function saveContact() {
+      const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Ahmadjon Chimyon taxi
+TEL;TYPE=CELL:+998901234567
+END:VCARD`;
 
-<script>
-function copyCard() {
-  const text = document.getElementById("card").innerText;
-  navigator.clipboard.writeText(text);
-  alert("Karta nusxalandi!");
-}
-</script>
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ahmadjon-Chimyon-taxi.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      URL.revokeObjectURL(url);
+    }
+  </script>
 
 </body>
 </html>
